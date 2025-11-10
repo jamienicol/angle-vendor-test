@@ -1,0 +1,10 @@
+executable("demo") {
+  sources = [ "src/main.cpp" ]
+
+  configs += [ "//third_party/angle:external_config" ]
+
+  deps = [
+    "//third_party/angle:libEGL_static",
+    "//third_party/angle:libGLESv2_static",
+  ]
+}
