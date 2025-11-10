@@ -1,0 +1,4 @@
+declare_args() {
+  enable_safe_libcxx = false
+  build_with_chromium = false
+}

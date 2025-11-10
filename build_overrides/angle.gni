@@ -1,0 +1,10 @@
+declare_args() {
+  angle_root = "//third_party/angle"
+  angle_has_build = true
+
+  angle_jsoncpp_dir = "//third_party/angle/third_party/jsoncpp"
+  angle_spirv_headers_dir = "//third_party/angle/third_party/spirv-headers/src"
+  angle_spirv_tools_dir = "//third_party/angle/third_party/spirv-tools/src"
+  angle_vulkan_memory_allocator_dir = "//third_party/angle/third_party/vulkan_memory_allocator"
+  angle_zlib_compression_utils_dir = "//third_party/angle/third_party/zlib/google"
+}

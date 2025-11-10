@@ -1,0 +1,9 @@
+# Set build arguments here. See `gn help buildargs`.
+use_custom_libcxx = false
+angle_enable_abseil = false
+angle_build_all = false
+angle_standalone = false
+angle_enable_swiftshader = false
+
+angle_enable_gl = false
+angle_enable_null = false
