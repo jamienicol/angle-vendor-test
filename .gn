@@ -1,1 +1,1 @@
-buildconfig = "//chromium/build/config/BUILDCONFIG.gn"
+buildconfig = "//build/config/BUILDCONFIG.gn"
