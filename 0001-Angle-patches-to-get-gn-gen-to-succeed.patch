@@ -1,0 +1,63 @@
+From df2cb2a86ca8e94e38f795285f9df489f38b3b76 Mon Sep 17 00:00:00 2001
+From: Jamie Nicol <jnicol@mozilla.com>
+Date: Wed, 12 Nov 2025 15:16:29 +0000
+Subject: [PATCH] Angle patches to get gn gen to succeed
+
+---
+ BUILD.gn      | 12 ++++++------
+ gni/angle.gni |  2 +-
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/BUILD.gn b/BUILD.gn
+index 462157e42a..c1a48617b7 100644
+--- a/BUILD.gn
++++ b/BUILD.gn
+@@ -18,7 +18,7 @@ if (angle_has_build) {
+   import("//build/config/linux/pkg_config.gni")
+   import("//build/config/sanitizers/sanitizers.gni")
+   import("//build/config/ui.gni")
+-  import("//testing/libfuzzer/fuzzer_test.gni")
++  # import("//testing/libfuzzer/fuzzer_test.gni")
+ 
+   if (is_android) {
+     # android/rules.gni can only be imported for Android targets
+@@ -526,10 +526,10 @@ angle_source_set("xxhash") {
+ }
+ 
+ if (angle_has_build) {
+-  fuzzer_test("xxhash_fuzzer") {
+-    sources = [ "src/common/third_party/xxhash/xxhash_fuzzer.cpp" ]
+-    deps = [ ":xxhash" ]
+-  }
++  #fuzzer_test("xxhash_fuzzer") {
++  #  sources = [ "src/common/third_party/xxhash/xxhash_fuzzer.cpp" ]
++  #  deps = [ ":xxhash" ]
++  #}
+ }
+ 
+ template("angle_common_lib") {
+@@ -1273,7 +1273,7 @@ config("angle_compression_config") {
+ group("angle_compression") {
+   public_configs = [
+     ":angle_compression_config",
+-    "//third_party/zlib:zlib_config",
++    "//third_party/angle/third_party/zlib:zlib_config",
+   ]
+   public_deps =
+       [ "$angle_zlib_compression_utils_dir:compression_utils_portable" ]
+diff --git a/gni/angle.gni b/gni/angle.gni
+index 041e17e92f..b436f6a251 100644
+--- a/gni/angle.gni
++++ b/gni/angle.gni
+@@ -57,7 +57,7 @@ if (angle_has_build) {
+   import("//build/config/ozone.gni")  # import the ozone_platform_x11 variable
+   import("//build/config/sanitizers/sanitizers.gni")
+   import("//build_overrides/build.gni")
+-  import("//testing/test.gni")
++  # import("//testing/test.gni")
+   if (is_android) {
+     import("//build/config/android/config.gni")
+   }
+-- 
+2.51.1
+
