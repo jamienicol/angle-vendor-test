@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 chromium::import! {
-    "//build/rust/tests/test_aliased_deps";
+    "//chromium/build/rust/tests/test_aliased_deps";
 }
 
 fn main() {

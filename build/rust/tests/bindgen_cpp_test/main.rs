@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 chromium::import! {
-    "//build/rust/tests/bindgen_cpp_test:cpp_lib_bindgen";
+    "//chromium/build/rust/tests/bindgen_cpp_test:cpp_lib_bindgen";
 }
 
 pub fn main() {

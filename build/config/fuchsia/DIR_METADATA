@@ -1,1 +1,1 @@
-mixins: "//build/fuchsia/COMMON_METADATA"
+mixins: "//chromium/build/fuchsia/COMMON_METADATA"

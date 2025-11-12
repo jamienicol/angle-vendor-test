@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 chromium::import! {
-    "//build/rust/tests/test_rust_metadata:lib";
+    "//chromium/build/rust/tests/test_rust_metadata:lib";
 }
 
 fn main() {

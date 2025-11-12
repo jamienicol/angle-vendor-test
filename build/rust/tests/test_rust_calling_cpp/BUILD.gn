@@ -1,4 +1,4 @@
-import("//build/rust/rust_static_library.gni")
+import("//chromium/build/rust/rust_static_library.gni")
 
 static_library("cpp_library") {
   sources = [

@@ -12,7 +12,7 @@
 extern crate transitive_dep;
 
 chromium::import! {
-    "//build/rust/tests/test_rust_metadata:foo_dependency";
+    "//chromium/build/rust/tests/test_rust_metadata:foo_dependency";
 }
 
 pub use foo_dependency::say_foo;

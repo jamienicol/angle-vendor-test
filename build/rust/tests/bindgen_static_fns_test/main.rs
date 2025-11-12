@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 chromium::import! {
-    "//build/rust/tests/bindgen_static_fns_test:bindgen_static_fns_test_lib";
+    "//chromium/build/rust/tests/bindgen_static_fns_test:bindgen_static_fns_test_lib";
 }
 
 use bindgen_static_fns_test_lib::mul_three_numbers_in_c;
