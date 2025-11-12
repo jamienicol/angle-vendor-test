@@ -1,0 +1,166 @@
+From dc7a5ca9ca47f38ea3e766d67bea1d98f2f4b0b0 Mon Sep 17 00:00:00 2001
+From: Jamie Nicol <jnicol@mozilla.com>
+Date: Wed, 12 Nov 2025 16:16:00 +0000
+Subject: [PATCH] zlib: replace //build with //chromium/build
+
+---
+ BUILD.gn | 60 ++++++++++++++++++++++++++++----------------------------
+ 1 file changed, 30 insertions(+), 30 deletions(-)
+
+diff --git a/BUILD.gn b/BUILD.gn
+index afd3e8c..0600746 100644
+--- a/BUILD.gn
++++ b/BUILD.gn
+@@ -2,8 +2,8 @@
+ # Use of this source code is governed by a BSD-style license that can be
+ # found in the LICENSE file.
+ 
+-import("//build/config/compiler/compiler.gni")
+-import("//build/config/dcheck_always_on.gni")
++import("//chromium/build/config/compiler/compiler.gni")
++import("//chromium/build/config/dcheck_always_on.gni")
+ 
+ declare_args() {
+   # Expose zlib's symbols, used by Node.js to provide zlib APIs for its native
+@@ -215,8 +215,8 @@ source_set("zlib_data_chunk_simd") {
+ 
+   # Needed for MSVC, which is still supported by V8 and PDFium. zlib uses K&R C
+   # style function declarations, which triggers warning C4131.
+-  configs -= [ "//build/config/compiler:chromium_code" ]
+-  configs += [ "//build/config/compiler:no_chromium_code" ]
++  configs -= [ "//chromium/build/config/compiler:chromium_code" ]
++  configs += [ "//chromium/build/config/compiler:no_chromium_code" ]
+   configs += [ ":zlib_warnings" ]
+ 
+   public_configs = [ ":zlib_data_chunk_simd_config" ]
+@@ -364,8 +364,8 @@ component("zlib") {
+     }
+   }
+ 
+-  configs -= [ "//build/config/compiler:chromium_code" ]
+-  configs += [ "//build/config/compiler:no_chromium_code" ]
++  configs -= [ "//chromium/build/config/compiler:chromium_code" ]
++  configs += [ "//chromium/build/config/compiler:no_chromium_code" ]
+ 
+   if (zlib_symbols_visible) {
+     configs -= [ "//build/config/gcc:symbol_visibility_hidden" ]
+@@ -427,8 +427,8 @@ static_library("minizip") {
+ 
+   deps = [ ":zlib" ]
+ 
+-  configs -= [ "//build/config/compiler:chromium_code" ]
+-  configs += [ "//build/config/compiler:no_chromium_code" ]
++  configs -= [ "//chromium/build/config/compiler:chromium_code" ]
++  configs += [ "//chromium/build/config/compiler:no_chromium_code" ]
+ 
+   public_configs = [ ":zlib_config" ]
+ 
+@@ -443,14 +443,14 @@ executable("zlib_bench") {
+ 
+   sources = [ "contrib/bench/zlib_bench.cc" ]
+   if (!is_debug) {
+-    configs -= [ "//build/config/compiler:default_optimization" ]
+-    configs += [ "//build/config/compiler:optimize_speed" ]
++    configs -= [ "//chromium/build/config/compiler:default_optimization" ]
++    configs += [ "//chromium/build/config/compiler:optimize_speed" ]
+   }
+ 
+   deps = [ ":zlib" ]
+ 
+-  configs -= [ "//build/config/compiler:chromium_code" ]
+-  configs += [ "//build/config/compiler:no_chromium_code" ]
++  configs -= [ "//chromium/build/config/compiler:chromium_code" ]
++  configs += [ "//chromium/build/config/compiler:no_chromium_code" ]
+ }
+ 
+ executable("minigzip") {
+@@ -458,14 +458,14 @@ executable("minigzip") {
+ 
+   sources = [ "test/minigzip.c" ]
+   if (!is_debug) {
+-    configs -= [ "//build/config/compiler:default_optimization" ]
+-    configs += [ "//build/config/compiler:optimize_speed" ]
++    configs -= [ "//chromium/build/config/compiler:default_optimization" ]
++    configs += [ "//chromium/build/config/compiler:optimize_speed" ]
+   }
+ 
+   deps = [ ":zlib" ]
+ 
+-  configs -= [ "//build/config/compiler:chromium_code" ]
+-  configs += [ "//build/config/compiler:no_chromium_code" ]
++  configs -= [ "//chromium/build/config/compiler:chromium_code" ]
++  configs += [ "//chromium/build/config/compiler:no_chromium_code" ]
+ }
+ 
+ executable("zpipe") {
+@@ -473,14 +473,14 @@ executable("zpipe") {
+ 
+   sources = [ "examples/zpipe.c" ]
+   if (!is_debug) {
+-    configs -= [ "//build/config/compiler:default_optimization" ]
+-    configs += [ "//build/config/compiler:optimize_speed" ]
++    configs -= [ "//chromium/build/config/compiler:default_optimization" ]
++    configs += [ "//chromium/build/config/compiler:optimize_speed" ]
+   }
+ 
+   deps = [ ":zlib" ]
+ 
+-  configs -= [ "//build/config/compiler:chromium_code" ]
+-  configs += [ "//build/config/compiler:no_chromium_code" ]
++  configs -= [ "//chromium/build/config/compiler:chromium_code" ]
++  configs += [ "//chromium/build/config/compiler:no_chromium_code" ]
+ }
+ 
+ if (!is_win || target_os != "winuwp") {
+@@ -494,14 +494,14 @@ if (!is_win || target_os != "winuwp") {
+     }
+ 
+     if (!is_debug) {
+-      configs -= [ "//build/config/compiler:default_optimization" ]
+-      configs += [ "//build/config/compiler:optimize_speed" ]
++      configs -= [ "//chromium/build/config/compiler:default_optimization" ]
++      configs += [ "//chromium/build/config/compiler:optimize_speed" ]
+     }
+ 
+     deps = [ ":minizip" ]
+ 
+-    configs -= [ "//build/config/compiler:chromium_code" ]
+-    configs += [ "//build/config/compiler:no_chromium_code" ]
++    configs -= [ "//chromium/build/config/compiler:chromium_code" ]
++    configs += [ "//chromium/build/config/compiler:no_chromium_code" ]
+   }
+ 
+   executable("miniunz_bin") {
+@@ -514,14 +514,14 @@ if (!is_win || target_os != "winuwp") {
+     }
+ 
+     if (!is_debug) {
+-      configs -= [ "//build/config/compiler:default_optimization" ]
+-      configs += [ "//build/config/compiler:optimize_speed" ]
++      configs -= [ "//chromium/build/config/compiler:default_optimization" ]
++      configs += [ "//chromium/build/config/compiler:optimize_speed" ]
+     }
+ 
+     deps = [ ":minizip" ]
+ 
+-    configs -= [ "//build/config/compiler:chromium_code" ]
+-    configs += [ "//build/config/compiler:no_chromium_code" ]
++    configs -= [ "//chromium/build/config/compiler:chromium_code" ]
++    configs += [ "//chromium/build/config/compiler:no_chromium_code" ]
+   }
+ }
+ 
+@@ -555,8 +555,8 @@ if (build_with_chromium) {
+       "//testing/gtest",
+     ]
+ 
+-    configs -= [ "//build/config/compiler:chromium_code" ]
+-    configs += [ "//build/config/compiler:no_chromium_code" ]
++    configs -= [ "//chromium/build/config/compiler:chromium_code" ]
++    configs += [ "//chromium/build/config/compiler:no_chromium_code" ]
+ 
+     include_dirs = [
+       "//third_party/googletest/src/googletest/include/gtest",
+-- 
+2.51.1
+
