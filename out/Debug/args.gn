@@ -7,3 +7,18 @@ angle_enable_swiftshader = false
 
 angle_enable_gl = false
 angle_enable_null = false
+
+# Windows
+# target_os = "win"
+# visual_studio_path = "/"
+# visual_studio_version = 2015
+# wdk_path = "/"
+# windows_sdk_version = "n/a"
+# angle_enable_vulkan = false
+
+# Macos
+# target_os = "mac"
+
+# Android
+# target_os = "android"
+# target_cpu = "arm64"

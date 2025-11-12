@@ -2,3 +2,6 @@ declare_args() {
   enable_safe_libcxx = false
   build_with_chromium = false
 }
+
+use_system_xcode = false
+xcode_version = "10.15"
